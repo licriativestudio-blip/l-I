@@ -66,28 +66,24 @@
     const countEl = document.getElementById("lbCount");
     const emptyEl = document.getElementById("lbEmpty");
     const folderEl = document.getElementById("lbFolder");
-    const cache = Object.create(null);
-    let list = [], index = 0, probeToken = 0;
+    const catalog = {
+      natureza: 24,
+      cidades: [1, 2, 3, 4, 5, 6, 7, 8, 10],
+      comidas: 12,
+      estadias: 11,
+      "marcas-gastronomia": 13,
+      "marcas-hospedagem": 13,
+      esportiva: 1
+    };
+    let list = [], index = 0;
 
-    function probe(category) {
-      if (cache[category]) return Promise.resolve(cache[category]);
-      return new Promise(resolve => {
-        const found = [];
-        let number = 1;
-        const next = () => {
-          if (number > 60) {
-            cache[category] = found;
-            resolve(found);
-            return;
-          }
-          const src = `fotos/${category}/${number}.jpg`;
-          const test = new Image();
-          test.onload = () => { found.push(src); number++; next(); };
-          test.onerror = () => { cache[category] = found; resolve(found); };
-          test.src = src;
-        };
-        next();
-      });
+    function photosFor(category) {
+      const value = catalog[category];
+      if (!value) return [];
+      const numbers = Array.isArray(value)
+        ? value
+        : Array.from({ length: value }, (_, i) => i + 1);
+      return numbers.map(number => `fotos/${category}/${number}.jpg`);
     }
 
     function show(i) {
@@ -98,6 +94,12 @@
         image.src = list[index];
         image.classList.remove("out");
       }, 140);
+      const nextImage = new Image();
+      nextImage.decoding = "async";
+      nextImage.src = list[(index + 1) % list.length];
+      const previousImage = new Image();
+      previousImage.decoding = "async";
+      previousImage.src = list[(index - 1 + list.length) % list.length];
       image.alt = `${titleEl.textContent}, fotografia ${index + 1}`;
       countEl.textContent = `${index + 1} / ${list.length}`;
       [...thumbs.children].forEach((thumb, k) => thumb.classList.toggle("on", k === index));
@@ -105,8 +107,7 @@
       if (active?.scrollIntoView) active.scrollIntoView({ inline: "center", block: "nearest" });
     }
 
-    async function open(category, title) {
-      const token = ++probeToken;
+    function open(category, title) {
       titleEl.textContent = title;
       countEl.textContent = "Carregando fotografias…";
       thumbs.replaceChildren();
@@ -117,8 +118,7 @@
       lb.classList.add("open");
       lb.setAttribute("aria-hidden", "false");
       document.body.classList.add("noscroll");
-      const photos = await probe(category);
-      if (token !== probeToken || !lb.classList.contains("open")) return;
+      const photos = photosFor(category);
       list = photos;
       if (!photos.length) {
         countEl.textContent = "";
@@ -139,7 +139,6 @@
     }
 
     function close() {
-      probeToken++;
       lb.classList.remove("open");
       lb.setAttribute("aria-hidden", "true");
       document.body.classList.remove("noscroll");
