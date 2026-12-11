@@ -1,0 +1,31 @@
+MUNDO EM PERSPECTIVA — pacote otimizado
+
+Pasta pública prevista: https://licriativestudio.com.br/Mundo/
+
+ARQUIVOS
+- index.html: metadados SEO, canonical, Open Graph e dados estruturados.
+- script.js: galeria, formulário WhatsApp e esfera 3D com carregamento sob demanda.
+- esfera.js + assets/sphere/: miniaturas WebP extraídas do arquivo original e otimizadas.
+- style.css / extras.css: estilos originais com pequenos ajustes de acessibilidade.
+- robots.txt / sitemap.xml: arquivos de rastreamento e indexação.
+
+CONTATO CONFIGURADO
+E-mail: mundoemperspectivafoto@gmail.com
+WhatsApp: +55 22 99702-3811
+
+IMPORTANTE
+1. Envie o CONTEÚDO desta pasta para a pasta /Mundo/ no servidor, mantendo a estrutura.
+2. A pasta original `fotos/` NÃO veio entre os arquivos recebidos. Copie a pasta `fotos/` original para dentro de /Mundo/ para exibir as fotos do portfólio, logotipo e retrato.
+3. O Instagram aparece sem link porque o endereço do perfil ainda não foi informado.
+4. Depois da publicação, teste https://licriativestudio.com.br/Mundo/robots.txt e /Mundo/sitemap.xml.
+5. Cadastre a propriedade do domínio no Google Search Console e envie o sitemap.
+6. O canonical pressupõe que a URL pública definitiva seja exatamente https://licriativestudio.com.br/Mundo/. Se houver redirecionamento para outro endereço, atualize o canonical e sitemap.
+7. O site ainda usa Three.js via CDN; a esfera só é carregada quando o hero entra na área visível. O cache do navegador/CDN pode reduzir downloads subsequentes.
+8. Este pacote não altera arquivos no servidor nem publica o site automaticamente.
+
+NOVA GALERIA — FOTOGRAFIA ESPORTIVA
+- Crie/mande as fotos para: /Mundo/fotos/esportiva/
+- A foto de capa já está incluída como 1.jpg.
+- Adicione as próximas imagens como 2.jpg, 3.jpg, 4.jpg...
+- A seção já está incluída após “Para Marcas & Estabelecimentos”.
+- A opção “Fotografia esportiva” também foi adicionada ao formulário de contato.
