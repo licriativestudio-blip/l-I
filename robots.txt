@@ -1,0 +1,6 @@
+# L&I Criative Studio — robots.txt
+User-agent: *
+Allow: /
+
+# Substitua SEU-DOMINIO.com.br pelo domínio definitivo antes de publicar.
+Sitemap: https://SEU-DOMINIO.com.br/sitemap.xml

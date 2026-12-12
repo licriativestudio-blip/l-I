@@ -1,0 +1,22 @@
+L&I CRIATIVE STUDIO — PACOTE DE PUBLICAÇÃO
+
+ARQUIVOS
+- index.html: site atualizado, responsivo e com SEO on-page básico.
+- robots.txt: orientação de rastreamento para mecanismos de busca.
+- sitemap.xml: mapa inicial do site (página principal).
+
+ANTES DE PUBLICAR
+1. Substitua SEU-DOMINIO.com.br em robots.txt e sitemap.xml pelo domínio definitivo.
+2. Configure o domínio e HTTPS/SSL na hospedagem.
+3. Publique index.html na raiz pública do domínio, junto de robots.txt e sitemap.xml.
+4. Abra https://SEU-DOMINIO.com.br/robots.txt e https://SEU-DOMINIO.com.br/sitemap.xml para conferir.
+5. Cadastre o domínio no Google Search Console, faça a verificação de propriedade e envie o sitemap.
+6. Teste a URL publicada na Inspeção de URL do Search Console e solicite indexação.
+7. Teste a página no PageSpeed Insights em celular e computador.
+
+LIMITES IMPORTANTES
+- Não foi inventado domínio, endereço, telefone, e-mail ou perfil social. Por isso, canonical definitivo e dados de contato estruturados precisam ser adicionados quando os dados reais forem conhecidos.
+- robots.txt e sitemap.xml precisam ficar na raiz do domínio; não basta deixá-los dentro de uma pasta qualquer.
+- SEO não garante inclusão imediata nem posição específica no Google.
+- O desempenho real depende também da hospedagem, compressão/entrega do vídeo, cache, CDN e configuração do servidor.
+- O site é um HTML único com imagens incorporadas; para evolução de performance, recomenda-se converter imagens grandes para WebP/AVIF e servir vídeo otimizado em arquivo separado com poster leve, sem autoplay pesado em redes móveis.
